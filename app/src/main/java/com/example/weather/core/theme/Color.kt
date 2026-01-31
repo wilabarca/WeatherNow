@@ -1,4 +1,4 @@
-package com.example.weather.ui.theme
+package com.example.weather.core.theme
 
 import androidx.compose.ui.graphics.Color
 

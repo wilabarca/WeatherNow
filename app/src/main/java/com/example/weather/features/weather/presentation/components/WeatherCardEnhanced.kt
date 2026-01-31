@@ -121,13 +121,13 @@ fun WeatherInfo(icon: String, value: String) {
 
 fun getWeatherEmoji(code: Int): String {
     return when (code) {
-        0 -> "☀️"           // Despejado
-        1, 2, 3 -> "⛅"     // Parcialmente nublado
-        45, 48 -> "🌫️"     // Niebla
-        51, 53, 55 -> "🌧️" // Llovizna
-        61, 63, 65 -> "🌧️" // Lluvia
-        71, 73, 75 -> "❄️" // Nieve
-        95, 96, 99 -> "⛈️" // Tormenta
+        0 -> "☀️"
+        1, 2, 3 -> "⛅"
+        45, 48 -> "🌫️"
+        51, 53, 55 -> "🌧️"
+        61, 63, 65 -> "🌧️"
+        71, 73, 75 -> "❄️"
+        95, 96, 99 -> "⛈️"
         else -> "🌤️"
     }
 }

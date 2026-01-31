@@ -42,7 +42,7 @@ fun WeatherScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            // Campo de búsqueda
+
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = {
@@ -109,12 +109,12 @@ fun WeatherScreen(
                             contentPadding = PaddingValues(8.dp)
                         ) {
                             item {
-                                // Tarjeta principal mejorada
+
                                 WeatherCardEnhanced(weather = uiState.weather!!)
                             }
 
                             item {
-                                // Pronóstico por hora (datos simulados)
+
                                 val hourlyData = generateMockHourlyData(uiState.weather!!.temperature.toInt())
                                 HourlyForecastCard(hourlyData = hourlyData)
                             }
@@ -131,7 +131,7 @@ fun WeatherScreen(
     }
 }
 
-// Función auxiliar para generar datos de ejemplo
+
 fun generateMockHourlyData(currentTemp: Int): List<HourlyWeather> {
     return listOf(
         HourlyWeather("Ahora", currentTemp, 0),

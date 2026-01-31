@@ -20,7 +20,7 @@ class WeatherModule(
     fun provideWeatherViewModelFactory(): WeatherViewModelFactory {
         return WeatherViewModelFactory(
             getWeatherUseCase = provideGetWeatherUseCase(),
-            searchCityUseCase = provideSearchCityUseCase()  // ← CORREGIDO: sin () antes del =
+            searchCityUseCase = provideSearchCityUseCase()
         )
     }
 }

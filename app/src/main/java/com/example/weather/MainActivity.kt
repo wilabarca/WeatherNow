@@ -12,7 +12,7 @@ import com.example.weather.di.AppContainer
 import com.example.weather.features.weather.di.WeatherModule
 
 import com.example.weather.features.weather.presentation.screens.WeatherScreen
-import com.example.weather.ui.theme.WeatherTheme
+import com.example.weather.core.theme.WeatherTheme
 
 class MainActivity : ComponentActivity() {
 
