@@ -49,12 +49,14 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".dev"
             buildConfigField("String", "BASE_URL", "\"https://api.open-meteo.com/\"")
+            buildConfigField("String", "GEOCODING_URL", "\"https://geocoding-api.open-meteo.com/\"")
             resValue("string", "app_name", "Weather (DEV)")
         }
 
         create("prod") {
             dimension = "environment"
             buildConfigField("String", "BASE_URL", "\"https://api.open-meteo.com/\"")
+            buildConfigField("String", "GEOCODING_URL", "\"https://geocoding-api.open-meteo.com/\"")
             resValue("string", "app_name", "Weather")
         }
     }

@@ -1,9 +1,8 @@
 package com.example.weather.features.weather.di
 
-import com.example.weather.features.weather.domain.usecases.GetWeatherUseCase
-import com.example.weather.core.network.WeatherApiService
 import com.example.weather.di.AppContainer
-import com.example.weather.features.weather.presentation.viewmodels.WeatherViewModel
+import com.example.weather.features.weather.domain.usecases.GetWeatherUseCase
+import com.example.weather.features.weather.domain.usecases.SearchCityUseCase
 import com.example.weather.features.weather.presentation.viewmodels.WeatherViewModelFactory
 
 class WeatherModule(
@@ -14,9 +13,14 @@ class WeatherModule(
         return GetWeatherUseCase(appContainer.weatherRepository)
     }
 
+    private fun provideSearchCityUseCase(): SearchCityUseCase {
+        return SearchCityUseCase(appContainer.weatherRepository)
+    }
+
     fun provideWeatherViewModelFactory(): WeatherViewModelFactory {
         return WeatherViewModelFactory(
-            getWeatherUseCase = provideGetWeatherUseCase()  // ✅ CORRECTO: sin mayúscula y sin "= ="
+            getWeatherUseCase = provideGetWeatherUseCase(),
+            searchCityUseCase = provideSearchCityUseCase()  // ← CORREGIDO: sin () antes del =
         )
     }
 }
