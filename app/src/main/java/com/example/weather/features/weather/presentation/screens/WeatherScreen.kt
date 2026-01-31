@@ -1,38 +1,14 @@
 package com.example.weather.features.weather.presentation.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,8 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.weather.features.weather.domain.entities.City
-import com.example.weather.features.weather.presentation.components.WeatherCard
+import com.example.weather.features.weather.presentation.components.*
 import com.example.weather.features.weather.presentation.viewmodels.WeatherViewModel
 import com.example.weather.features.weather.presentation.viewmodels.WeatherViewModelFactory
 
@@ -103,7 +78,6 @@ fun WeatherScreen(
                         CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                     }
                     uiState.searchResults.isNotEmpty() -> {
-                        // Mostrar resultados de búsqueda
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(horizontal = 16.dp)
@@ -135,7 +109,19 @@ fun WeatherScreen(
                             contentPadding = PaddingValues(8.dp)
                         ) {
                             item {
-                                WeatherCard(weather = uiState.weather!!)
+                                // Tarjeta principal mejorada
+                                WeatherCardEnhanced(weather = uiState.weather!!)
+                            }
+
+                            item {
+                                // Pronóstico por hora (datos simulados)
+                                val hourlyData = generateMockHourlyData(uiState.weather!!.temperature.toInt())
+                                HourlyForecastCard(hourlyData = hourlyData)
+                            }
+
+                            item {
+                                // Grid de detalles
+                                WeatherDetailsGrid(weather = uiState.weather!!)
                             }
                         }
                     }
@@ -145,48 +131,15 @@ fun WeatherScreen(
     }
 }
 
-@Composable
-fun CityResultItem(
-    city: City,
-    onClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(8.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = city.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = buildString {
-                        if (city.state != null) append("${city.state}, ")
-                        append(city.country)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
-                )
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Text(
-                text = "📍",
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
-    }
+// Función auxiliar para generar datos de ejemplo
+fun generateMockHourlyData(currentTemp: Int): List<HourlyWeather> {
+    return listOf(
+        HourlyWeather("Ahora", currentTemp, 0),
+        HourlyWeather("+1h", currentTemp + 1, 1),
+        HourlyWeather("+2h", currentTemp + 2, 2),
+        HourlyWeather("+3h", currentTemp + 1, 3),
+        HourlyWeather("+4h", currentTemp - 1, 45),
+        HourlyWeather("+5h", currentTemp - 2, 51),
+        HourlyWeather("+6h", currentTemp - 3, 61)
+    )
 }
